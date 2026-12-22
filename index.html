@@ -58,6 +58,7 @@ dialog button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid v
 <button id="dong">Chọn thêm</button> <button id="gui">Gửi đơn</button></dialog>
 <script>
 const cfg={apiKey:"AIzaSyB9C54li7G1bP1AFk4CXkC5gu3SsEBs2QU",authDomain:"quan-lua.firebaseapp.com",projectId:"quan-lua",storageBucket:"quan-lua.firebasestorage.app",messagingSenderId:"351534547645",appId:"1:351534547645:web:9ea9e39c1ef8703a536dd4"};
+const BAO='https://script.google.com/macros/s/AKfycbwRKtBdTQMYabIFwjAOLr-aSKyGoXtsWZg3VjBL0588CKU01md-DHYv2M4DUM9wpQ5t/exec';
 const $=id=>document.getElementById(id),gio={};let db;
 document.querySelectorAll('main li').forEach(li=>{
  const ten=li.querySelector('span').firstChild.textContent.trim(),gia=parseInt(li.querySelector('b').textContent);
@@ -81,8 +82,10 @@ $('gui').onclick=async()=>{
  try{const u='https://www.gstatic.com/firebasejs/13.2.0/firebase-';
   const A=await import(u+'app.js'),F=await import(u+'firestore.js');
   db=db||F.getFirestore(A.initializeApp(cfg));
-  const gui=F.addDoc(F.collection(db,'don'),{loai,noi,sdt,ghichu:$('ghi').value.trim(),mon:Object.values(gio),tong:tong(),trangthai:'moi',luc:F.serverTimestamp()});
+  const don={loai,noi,sdt,ghichu:$('ghi').value.trim(),mon:Object.values(gio),tong:tong()};
+  const gui=F.addDoc(F.collection(db,'don'),{...don,trangthai:'moi',luc:F.serverTimestamp()});
   await Promise.race([gui,new Promise((_,x)=>setTimeout(x,15000))]);
+  fetch(BAO,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(don)}).catch(()=>{});
   for(const k in gio)delete gio[k];ve();$('tb').textContent='Đã gửi đơn. Quán sẽ làm ngay!';
  }catch(e){$('tb').textContent='Chưa gửi được. Bạn gọi quán 0988 857 534 nhé.'}
  $('gui').disabled=false};
