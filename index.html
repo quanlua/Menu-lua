@@ -72,9 +72,9 @@ nav a{color:#33450f;background:#fff;border-color:#fff}
 <footer>Cảm ơn bạn đã lựa chọn Lúa Trà &amp; Mì!</footer>
 <button id="bar" hidden></button>
 <dialog id="d"><h2>Đơn của bạn</h2><ul id="gio"></ul>
-<select id="loai"><option value="ban">Uống tại quán</option><option value="ship">Giao hàng</option></select>
+<select id="loai"><option value="ban">Uống tại quán</option><option value="mangve">Mang về (đến quán lấy)</option><option value="ship">Giao hàng</option></select>
 <input id="noi" placeholder="Số bàn" maxlength="200">
-<input id="sdt" type="tel" placeholder="Số điện thoại (bắt buộc khi giao)" maxlength="15">
+<input id="sdt" type="tel" placeholder="Số điện thoại (bắt buộc khi mang về, giao)" maxlength="15">
 <textarea id="ghi" placeholder="Ghi chú: cấp độ cay, ít đường..." maxlength="300"></textarea>
 <p id="tb" role="status"></p>
 <button id="dong">Chọn thêm</button> <button id="gui">Gửi đơn</button></dialog>
@@ -97,11 +97,11 @@ function ve(){const a=Object.values(gio);$('bar').hidden=!a.length;
  if(!a.length)$('gio').textContent='Chưa chọn món nào.'}
 $('bar').onclick=()=>{$('tb').textContent='';$('d').showModal()};
 $('dong').onclick=()=>$('d').close();
-$('loai').onchange=()=>$('noi').placeholder=$('loai').value=='ban'?'Số bàn':'Địa chỉ giao';
+$('loai').onchange=()=>{const l=$('loai').value;$('noi').value='';$('noi').placeholder={ban:'Số bàn',mangve:'Tên của bạn',ship:'Địa chỉ giao'}[l];$('ghi').placeholder=l=='mangve'?'Ghi chú: mấy giờ đến lấy, cấp độ cay...':'Ghi chú: cấp độ cay, ít đường...'};
 $('gui').onclick=async()=>{
  const loai=$('loai').value,noi=$('noi').value.trim(),sdt=$('sdt').value.trim();
  if(!tong())return $('tb').textContent='Bạn chưa chọn món.';
- if(!noi||(loai=='ship'&&sdt.length<9))return $('tb').textContent='Bạn điền số bàn hoặc địa chỉ và số điện thoại nhé.';
+ if(!noi||(loai!='ban'&&sdt.length<9))return $('tb').textContent={ban:'Bạn điền số bàn nhé.',mangve:'Bạn điền tên và số điện thoại nhé.',ship:'Bạn điền địa chỉ và số điện thoại nhé.'}[loai];
  $('gui').disabled=true;$('tb').textContent='Đang gửi...';
  try{const u='https://www.gstatic.com/firebasejs/13.2.0/firebase-';
   const A=await import(u+'app.js'),F=await import(u+'firestore.js');
@@ -109,7 +109,7 @@ $('gui').onclick=async()=>{
   const don={loai,noi,sdt,ghichu:$('ghi').value.trim(),mon:Object.values(gio),tong:tong()};
   const gui=F.addDoc(F.collection(db,'don'),{...don,trangthai:'moi',luc:F.serverTimestamp()});
   await Promise.race([gui,new Promise((_,x)=>setTimeout(x,15000))]);
-  fetch(BAO,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(don)}).catch(()=>{});
+  fetch(BAO,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(loai=='mangve'?{...don,noi:'MANG VỀ, '+noi}:don)}).catch(()=>{});
   for(const k in gio)delete gio[k];ve();$('tb').textContent='Đã gửi đơn. Quán sẽ làm ngay!';
  }catch(e){$('tb').textContent='Chưa gửi được. Bạn gọi quán 0988 857 534 nhé.'}
  $('gui').disabled=false};
