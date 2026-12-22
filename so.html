@@ -24,7 +24,7 @@ nav button{flex:1;border:0;border-radius:0;padding:14px 1px;font-size:13px;line-
 const cfg={apiKey:"AIzaSyB9C54li7G1bP1AFk4CXkC5gu3SsEBs2QU",authDomain:"quan-lua.firebaseapp.com",projectId:"quan-lua",storageBucket:"quan-lua.firebasestorage.app",messagingSenderId:"351534547645",appId:"1:351534547645:web:9ea9e39c1ef8703a536dd4"};
 const CHU='hangbac0803@gmail.com';
 const DEF={"Trà":"Trà đen,Trà nhài,Trà ô long,Trà đào gói","Pha chế":"Bột sữa,Sữa đặc,Sữa tươi,Sữa chua,Kem rich,Nước đường,Đá,Trân châu,Nha đam,Thạch dừa","Siro, mứt":"Siro đào,Siro dâu,Siro bạc hà,Siro dừa,Siro lá dứa,Siro xoài,Siro vải,Siro đường đen,Siro caramel,Siro socola,Mứt xoài,Mứt dâu,Mứt việt quất","Bột":"Matcha,Khoai môn,Cacao,Việt quất,Kem trứng,Kem muối,Bột mix","Quả, rau":"Chanh,Quất,Cam,Cải thảo,Cải tím,Nấm,Ngô","Mì, gia vị":"Mì cay Koreno,Sốt mì túi,Sốt mì lọ,Giọt cay cấp độ,Tương ớt,Bột ớt,Bột rắc phô mai","Đồ ăn":"Viên xiên,Xúc xích,Lạp xưởng,Mực xoắn,Mực vòng,Tôm,Tôm giả,Bò,Sụn,Hồ lô,Nem chua rán,Khoai lang kén,Khoai tây chiên,Phô mai que","Đồ đựng":"Túi T đựng cốc,Túi 2 ngăn,Ống hút to,Ống hút nhỏ,Cốc 500ml,Nắp cốc,Túi 2kg đựng mì,Bát mì,Nắp bát,Đũa thìa,Túi giấy đồ chiên,Hộp tương ớt,Que xiên gỗ"};
-let items=Object.entries(DEF).flatMap(([g,s])=>s.split(',').map(n=>({n,g,s:0}))),days={},web=[],shp={},F,db=null,okI=false,okD=false,busy=false,nhap=true,tab=5,sure=null,cart={},ship='',tim='',grp='Trà sữa',fix=false,am,suaW=null,suaB=null,mv=false,tenB='',thang='',tuGhi=new Set(),menu=`Trà sữa:Hồng trà sữa 20,Sữa tươi đường đen 25,Trà sữa trân châu đường đen 25,Trà sữa dâu 20,Trà sữa bạc hà 20,Trà sữa khoai môn 20,Trà sữa socola 20,Trà sữa matcha 20,Trà sữa thái xanh 20,Trà nhài sữa 25,Trà sữa oolong nướng kem cháy 30,Lục trà sữa xoài 30
+let items=Object.entries(DEF).flatMap(([g,s])=>s.split(',').map(n=>({n,g,s:0}))),days={},web=[],shp={},F,db=null,okI=false,okD=false,busy=false,nhap=true,tab=5,sure=null,cart={},ship='',tim='',grp='Trà sữa',fix=false,am,suaW=null,suaB=null,mv=false,tenB='',timK='',timC='',thang='',tuGhi=new Set(),menu=`Trà sữa:Hồng trà sữa 20,Sữa tươi đường đen 25,Trà sữa trân châu đường đen 25,Trà sữa dâu 20,Trà sữa bạc hà 20,Trà sữa khoai môn 20,Trà sữa socola 20,Trà sữa matcha 20,Trà sữa thái xanh 20,Trà nhài sữa 25,Trà sữa oolong nướng kem cháy 30,Lục trà sữa xoài 30
 Matcha:Matcha latte 25,Matcha sữa dừa 25,Matcha latte xoài 30,Matcha latte kem muối 30,Matcha latte dâu 30
 Trà chanh:Trà chanh 10,Trà quất 10,Trà chanh nha đam 15,Trà quất nha đam 15,Quất lắc sữa 20
 Trà trái cây:Trà đào cam sả 25,Trà dâu việt quất 25,Trà dâu đào 20,Trà trái cây nhiệt đới 25,Trà vải hibiscus 25,Cam vắt 30,Trà xoài kem cheese 25
@@ -107,6 +107,9 @@ return`<p><small>Khách gọi miệng hoặc nhắn Facebook thì bấm món ở
 <div class="box" id="bill">${suaB?`<b class="pos">Đang sửa bill ${esc(suaB.o.g)}, ${vn(suaB.o.t)}</b> <button data-a="bthoi">Thôi sửa</button><br><small>Thêm bớt món xong bấm lại nút thu tiền.</small>`:'Bill'}<br>${lines().map(l=>`${l[1]} × ${esc(l[0])}: ${vn(l[2])}<br>`).join('')}<div class="nut" style="margin:0 0 10px"><button data-a="tq" class="${mv?'':'p'}">Tại quán</button><button data-a="mv" class="${mv?'p':''}">Mang về</button></div><input id="sh" inputmode="numeric" placeholder="Tiền ship (nếu có)" value="${esc(ship)}"><div class="big" id="tt">${vn(total())}</div><div class="nut"><button class="p" data-pay="tm">Thu tiền mặt</button><button class="p" data-pay="ck">Thu chuyển khoản</button></div>${suaB?'':`<p style="margin:14px 0 6px"><small>Khách chưa trả tiền? Lưu lại rồi làm đơn khác, thu tiền sau ở mục Đơn.</small></p><div class="nut" style="margin:0"><input id="tb" placeholder="Số bàn hoặc tên khách" maxlength="80" value="${esc(tenB)}"><button data-a="cho" style="flex:none">Lưu đơn chờ</button></div>`}</div>
 <h2>Bill hôm nay (${(x.don||[]).length})</h2>`+(x.don||[]).map((o,k)=>`<div class="row"><span>${esc(o.g)}, ${vn(o.t)}${o.web?` 🌐 ${esc(o.ai)}`:o.mv?' 🛍️ Mang về':''}<br><small>${o.l.map(l=>l[1]+' '+esc(l[0])).join(', ')}</small></span>${o.web?'':`<button data-sb="${k}">Sửa</button>`}<button data-h="${k}">${sure=='h'+k?'Huỷ?':'✕'}</button></div>`).reverse().join('')
 +`<h2>Menu trong sổ</h2><button data-a="fix">${fix?'Xong':'Xoá món'}</button><p><small>Thêm món mới hoặc sửa giá (món vào nhóm đang chọn). Menu khách xem trên web phải sửa riêng.</small></p><input id="tn" placeholder="Tên món"><div class="row"><input id="tg" inputmode="numeric" placeholder="Giá"><button class="p" data-a="menu">Lưu món</button></div>`}
+const khop=(n,t)=>bo(n).includes(bo(t.trim()));
+function khoR(){return[...new Set(items.map(i=>i.g))].map(g=>{const l=items.map((i,k)=>i.g==g&&khop(i.n,timK)?`<div class="row"><span>${esc(i.n)}</span><button class="s${i.s}" data-s="${k}">${['Còn','Sắp hết','Hết'][i.s]}</button></div>`:'').join('');return l&&`<h2>${esc(g)}</h2>`+l}).join('')||'<p>Không thấy món này. Kéo xuống để thêm món mới.</p>'}
+function choR(){const t=timC.trim();return items.map((i,k)=>(t?khop(i.n,t):i.s)?`<div class="row"><span>${esc(i.n)}${i.s==2?' <b class="neg">hết</b>':''}<br><small>${i.p?'Lần trước '+vn(i.p):''}</small></span><input inputmode="numeric" id="m${k}" placeholder="Tiền" style="width:110px"><button class="p" data-b="${k}">Đã mua</button></div>`:'').join('')||`<div class="box">${t?'Không thấy món này. Thêm món mới ở mục Kho.':'Không có món nào cần mua.'}</div>`}
 function bangThu(all){const now=iso(new Date()).slice(0,7),ts=[...new Set([now,...all.map(d=>d.slice(0,7))])].sort().reverse();if(!ts.includes(thang))thang=now;
  const k=n=>(Math.round(n/100)/10).toLocaleString('vi-VN'),t=[0,0,0,0,0],ds=all.filter(d=>d.startsWith(thang)).map(d=>{const x=day(d),s=sum(d);return[d,(x.don||[]).length,+x.tm||0,+x.ck||0,s.thu,s.chi]});
  ds.forEach(r=>r.slice(1).forEach((v,i)=>t[i]+=v));
@@ -124,9 +127,9 @@ h=`<h2>Ngày</h2><input type="date" id="d" value="${date}"><div class="box">Ti�
 <div class="row"><input id="cn" placeholder="Chi gì (gas, điện…)"><input id="cv" inputmode="numeric" placeholder="Số tiền"><button class="p" data-a="chi">Thêm</button></div>
 <h2>Sắp hết (${low.length})</h2><div>${low.map(i=>esc(i.n)).join(', ')||'<small>Chưa đánh dấu món nào.</small>'}</div>`}
 if(tab==1){h='<p><small>Bấm nút để đổi: Còn → Sắp hết → Hết</small></p>';
-[...new Set(items.map(i=>i.g))].forEach(g=>{h+=`<h2>${esc(g)}</h2>`+items.map((i,k)=>i.g==g?`<div class="row"><span>${esc(i.n)}</span><button class="s${i.s}" data-s="${k}">${['Còn','Sắp hết','Hết'][i.s]}</button></div>`:'').join('')});
+h+=`<input id="tkho" placeholder="🔍 Tìm trong kho (vd: tran chau)" value="${esc(timK)}"><div id="dsK">${khoR()}</div>`;
 h+=`<h2>Thêm món</h2><input id="nn" placeholder="Tên món"><div class="row"><select id="ng">${Object.keys(DEF).map(g=>`<option>${g}</option>`).join('')}</select><button class="p" data-a="mon">Thêm</button></div>`}
-if(tab==2)h=`<h2>Cần mua (${low.length})</h2><p><small>Mua xong gõ tổng tiền món đó rồi bấm Đã mua. Tiền tự vào tiền chi hôm nay.</small></p>`+(items.map((i,k)=>i.s?`<div class="row"><span>${esc(i.n)}${i.s==2?' <b class="neg">hết</b>':''}<br><small>${i.p?'Lần trước '+vn(i.p):''}</small></span><input inputmode="numeric" id="m${k}" placeholder="Tiền" style="width:110px"><button class="p" data-b="${k}">Đã mua</button></div>`:'').join('')||'<div class="box">Không có món nào cần mua.</div>');
+if(tab==2)h=`<h2>Cần mua (${low.length})</h2><p><small>Mua xong gõ tổng tiền món đó rồi bấm Đã mua. Tiền tự vào tiền chi hôm nay.</small></p><input id="tcho" placeholder="🔍 Tìm món đã mua (vd: sua tuoi)" value="${esc(timC)}"><div id="dsC">${choR()}</div>`;
 if(tab==3){const all=Object.keys(days).sort().reverse(),now=iso(new Date()),w=iso(new Date(Date.now()-6*864e5));
 const box=(t,f)=>{const a=all.filter(f).map(sum),r=k=>a.reduce((n,v)=>n+v[k],0);return`<div class="box">${t}<div class="big">${lai(r('lai'))}</div><small>Thu ${vn(r('thu'))}, chi ${vn(r('chi'))}</small></div>`};
 h=box('7 ngày qua',d=>d>=w&&d<=now)+box('Tháng này',d=>d.slice(0,7)==now.slice(0,7))+'<p><small>Đây là thu trừ chi. Ngày đi chợ nhiều có thể âm, nên xem theo tuần hoặc tháng.</small></p>'+bangThu(all)
@@ -142,7 +145,7 @@ async function nhapCu(f){if(!can()||nhap)return;let c;try{c=JSON.parse(await f.t
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id=='vao')return;
 try{am=am||new AudioContext();am.resume()}catch{}
 const d=b.dataset;
-if(d.t){tab=+d.t;sure=null;if(tab==2||tab==4)date=iso(new Date());draw();scrollTo(0,0);return}
+if(d.t){tab=+d.t;timK=timC='';sure=null;if(tab==2||tab==4)date=iso(new Date());draw();scrollTo(0,0);return}
 if(d.g){grp=d.g;draw();return}
 if(d.a=='fix'){fix=!fix;sure=null;draw();return}
 if(d.p){cart[d.p]=(cart[d.p]||0)+1;draw();return}
@@ -170,12 +173,12 @@ if(d.h){if(sure!='h'+d.h)sure='h'+d.h;else{suaB=null;const x=edit(),[o]=x.don.sp
 if(d.r){if(sure!='r'+d.r)sure='r'+d.r;else{menu.splice(+d.r,1);cart={};suaB=null;sure=null;if(!menu.some(m=>m[2]==grp))grp=menu[0]?.[2];saveM()}}
 if(d.a=='menu'){const n=$('tn').value.trim(),v=nho($('tg').value);if(!n||!v)return;const m=menu.find(m=>m[0].toLowerCase()==n.toLowerCase());if(m)m[1]=v;else menu.push([n,v,grp||'Uống khác']);saveM()}
 if(d.s){const i=items[d.s];i.s=(i.s+1)%3;saveI()}
-if(d.b){const v=money($('m'+d.b).value);if(!v){$('m'+d.b).placeholder='Gõ tiền';return}date=iso(new Date());const i=items[d.b];i.s=0;i.p=v;addChi(i.n,v);saveI()}
+if(d.b){const v=money($('m'+d.b).value);if(!v){$('m'+d.b).placeholder='Gõ tiền';return}date=iso(new Date());const i=items[d.b];i.s=0;i.p=v;timC='';addChi(i.n,v);saveI()}
 if(d.x){const k=+d.x;if(sure!==k)sure=k;else{const x=edit();x.chi.splice(k,1);sure=null;saveD(x)}}
 if(d.a=='chi'){const n=$('cn').value.trim(),v=money($('cv').value);if(!n||!v)return;addChi(n,v)}
 if(d.a=='mon'){const n=$('nn').value.trim();if(!n)return;if(items.some(i=>i.n.toLowerCase()==n.toLowerCase())){st('Món này đã có.');return}items.push({n,g:$('ng').value,s:0});saveI()}
 draw()});
-document.addEventListener('input',e=>{const t=e.target;if(t.id=='tk'){tim=t.value;$('ds').innerHTML=rows();$('nh').hidden=!!tim}if(t.id=='tb')tenB=t.value;if(t.id=='sh'){ship=t.value;$('tt').textContent=vn(total())}
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='tk'){tim=t.value;$('ds').innerHTML=rows();$('nh').hidden=!!tim}if(t.id=='tb')tenB=t.value;if(t.id=='tkho'){timK=t.value;$('dsK').innerHTML=khoR()}if(t.id=='tcho'){timC=t.value;$('dsC').innerHTML=choR()}if(t.id=='sh'){ship=t.value;$('tt').textContent=vn(total())}
 if(t.dataset.ship){const id=t.dataset.ship,o=web.find(o=>o.id==id);shp[id]=t.value;if(o)$('w'+id).textContent=vn(tienW(o)+nho(t.value))}});
 document.addEventListener('change',e=>{const t=e.target;
 if(t.id=='cu'&&t.files[0])nhapCu(t.files[0]);

@@ -53,12 +53,15 @@ header .sao{color:#fff}
 header svg{fill:#a9c455}
 nav{background:#a9c455}
 nav a{color:#33450f;background:#fff;border-color:#fff}
+[hidden]{display:none!important}
+#tim{width:100%;font:inherit;font-size:16px;color:inherit;padding:12px 16px;margin-top:10px;border:2px solid var(--non);border-radius:24px;background:#fff}
+#khong{text-align:center;padding:20px}
 </style>
 </head>
 <body>
 <header><span class="la" style="left:8px;top:10px" aria-hidden="true">🌿</span><span class="la" style="right:10px;top:16px" aria-hidden="true">🍃</span><span class="la" style="left:20px;bottom:30px" aria-hidden="true">🧋</span><span class="la" style="right:20px;bottom:34px" aria-hidden="true">🌾</span><h1>Lúa</h1><p>Trà &amp; Mì</p><p class="sao" aria-hidden="true">✿✿✿</p><p><a href="tel:0988857534">Gọi quán: 0988 857 534</a></p><p>Facebook: Bạc Thị Hằng</p><svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q50 0 100 14T200 14T300 14T400 14V26H0Z"/></svg></header>
 <nav><a href="#matcha">Matcha</a><a href="#tra-sua">Trà sữa</a><a href="#tra-chanh">Trà chanh</a><a href="#trai-cay">Trà trái cây</a><a href="#sua-chua">Sữa chua</a><a href="#do-uong">Đồ uống khác</a><a href="#mi-cay">Mì cay</a><a href="#an-vat">Đồ ăn vặt</a><a href="#topping">Topping</a></nav>
-<main>
+<main><input id="tim" type="search" placeholder="🔍 Tìm món (vd: tra dao, mi cay)" aria-label="Tìm món"><p id="khong" hidden>Không thấy món này. Bạn thử gõ tên khác nhé.</p>
 <section id="matcha"><h2><span aria-hidden="true">🍵</span>Matcha</h2><ul><li><span>Matcha latte</span><i></i><b>25k</b></li><li><span>Matcha sữa dừa</span><i></i><b>25k</b></li><li><span>Matcha latte xoài</span><i></i><b>30k</b></li><li><span>Matcha latte kem muối</span><i></i><b>30k</b></li><li><span>Matcha latte dâu</span><i></i><b>30k</b></li></ul></section>
 <section id="tra-sua"><h2><span aria-hidden="true">🧋</span>Trà sữa</h2><ul><li><span>Trà sữa oolong nướng kem cháy <em>bán chạy</em></span><i></i><b>30k</b></li><li><span>Lục trà sữa xoài</span><i></i><b>30k</b></li><li><span>Trà nhài sữa</span><i></i><b>25k</b></li><li><span>Hồng trà sữa</span><i></i><b>20k</b></li><li><span>Sữa tươi đường đen</span><i></i><b>25k</b></li><li><span>Trà sữa trân châu đường đen</span><i></i><b>25k</b></li><li><span>Trà sữa dâu</span><i></i><b>20k</b></li><li><span>Trà sữa bạc hà</span><i></i><b>20k</b></li><li><span>Trà sữa khoai môn</span><i></i><b>20k</b></li><li><span>Trà sữa socola</span><i></i><b>20k</b></li><li><span>Trà sữa matcha</span><i></i><b>20k</b></li><li><span>Trà sữa thái xanh</span><i></i><b>20k</b></li></ul></section>
 <section id="tra-chanh"><h2><span aria-hidden="true">🍋</span>Trà chanh</h2><ul><li><span>Trà chanh</span><i></i><b>10k</b></li><li><span>Trà quất</span><i></i><b>10k</b></li><li><span>Trà chanh nha đam</span><i></i><b>15k</b></li><li><span>Trà quất nha đam</span><i></i><b>15k</b></li><li><span>Quất lắc sữa</span><i></i><b>20k</b></li></ul></section>
@@ -86,6 +89,11 @@ document.querySelectorAll('main li').forEach(li=>{
  const ten=li.querySelector('span').firstChild.textContent.trim(),gia=parseInt(li.querySelector('b').textContent);
  const b=document.createElement('button');b.textContent='+';b.ariaLabel='Thêm '+ten;
  b.onclick=()=>doi(ten,gia,1);li.append(b)});
+const bo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+function loc(){const t=bo($('tim').value.trim());let co=0;document.querySelectorAll('main section').forEach(s=>{const ca=bo(s.querySelector('h2').lastChild.textContent).includes(t);let n=0;
+ s.querySelectorAll('li').forEach(li=>{const h=!ca&&!bo(li.querySelector('span').firstChild.textContent).includes(t);li.hidden=h;if(!h)n++});s.hidden=!n;co+=n});$('khong').hidden=!!co}
+$('tim').oninput=loc;
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{$('tim').value='';loc()}));
 function doi(ten,gia,n){const m=gio[ten]||(gio[ten]={ten,gia,sl:0});m.sl=Math.min(50,m.sl+n);if(m.sl<1)delete gio[ten];ve()}
 const tong=()=>Object.values(gio).reduce((s,m)=>s+m.gia*m.sl,0);
 function ve(){const a=Object.values(gio);$('bar').hidden=!a.length;
