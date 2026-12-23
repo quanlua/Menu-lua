@@ -74,6 +74,9 @@ nav a{color:#33450f;background:#fff;border-color:#fff}
 #kieu button{flex:1;padding:12px 4px;font-weight:700;font-size:.95rem;line-height:1.35;border-width:2px;border-radius:12px;background:#fff}
 #kieu button span{display:block;font-size:1.5rem}
 #kieu button[aria-pressed=true]{background:var(--xanh);color:#fff}
+main li{align-items:center}
+main li img{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none}
+main li.het{opacity:.55}main li.het b::after{content:' (tạm hết)';font-weight:400}
 </style>
 </head>
 <body>
@@ -108,15 +111,17 @@ nav a{color:#33450f;background:#fff;border-color:#fff}
 const cfg={apiKey:"AIzaSyB9C54li7G1bP1AFk4CXkC5gu3SsEBs2QU",authDomain:"quan-lua.firebaseapp.com",projectId:"quan-lua",storageBucket:"quan-lua.firebasestorage.app",messagingSenderId:"351534547645",appId:"1:351534547645:web:9ea9e39c1ef8703a536dd4"};
 const BAO='https://script.google.com/macros/s/AKfycbwRKtBdTQMYabIFwjAOLr-aSKyGoXtsWZg3VjBL0588CKU01md-DHYv2M4DUM9wpQ5t/exec';
 const $=id=>document.getElementById(id),gio={};let db;
-document.querySelectorAll('main li').forEach(li=>{
- const ten=li.querySelector('span').firstChild.textContent.trim(),gia=parseInt(li.querySelector('b').textContent);
+const gan=()=>document.querySelectorAll('main li').forEach(li=>{
+ if(li.classList.contains('het'))return;
+ const ten=li.querySelector('span').firstChild.textContent.trim(),gia=parseFloat(li.querySelector('b').textContent);
  const b=document.createElement('button');b.textContent='+';b.ariaLabel='Thêm '+ten;
  b.onclick=()=>doi(ten,gia,1);li.append(b)});
+gan();
 const bo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 function loc(){const t=bo($('tim').value.trim());let co=0;document.querySelectorAll('main section').forEach(s=>{const ca=bo(s.querySelector('h2').lastChild.textContent).includes(t);let n=0;
  s.querySelectorAll('li').forEach(li=>{const h=!ca&&!bo(li.querySelector('span').firstChild.textContent).includes(t);li.hidden=h;if(!h)n++});s.hidden=!n;co+=n});$('khong').hidden=!!co}
 $('tim').oninput=loc;
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{$('tim').value='';loc()}));
+document.querySelector('nav').addEventListener('click',()=>{$('tim').value='';loc()});
 function doi(ten,gia,n){const m=gio[ten]||(gio[ten]={ten,gia,sl:0});m.sl=Math.min(50,m.sl+n);if(m.sl<1)delete gio[ten];ve()}
 const tong=()=>Object.values(gio).reduce((s,m)=>s+m.gia*m.sl,0);
 $('okx').onclick=()=>$('ok').close();
@@ -167,6 +172,21 @@ $('gui').onclick=async()=>{
  }catch(e){$('tb').className='loi';$('tb').textContent='Chưa gửi được. Bạn gọi quán 0988 857 534 nhé.'}
  $('gui').disabled=false};
 nutDoi();
+// ---- menu lấy từ sổ quán (thucdon/menu). Lỗi mạng hay chưa có thì giữ menu viết sẵn ở trên
+const HINH={matcha:'🍵','tra sua':'🧋','tra chanh':'🍋','tra trai cay':'🍓','sua chua':'🥛','uong khac':'🥤','mi cay':'🌶️','an vat':'🍢',topping:'🍮','ca phe':'☕'},TENN={'Uống khác':'Đồ uống khác','Ăn vặt':'Đồ ăn vặt'};
+const doc=id=>fetch(`https://firestore.googleapis.com/v1/projects/quan-lua/databases/(default)/documents/thucdon/${encodeURIComponent(id)}?key=${cfg.apiKey}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>JSON.parse(x.fields.j.stringValue));
+const khoa=t=>bo(t).replace(/[^a-z0-9]/g,'').replace(/oo/g,'o');
+const tao=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function veMenu(ds){const gs=[...new Set(ds.map(m=>m.g))].sort((a,b)=>(b=='Matcha')-(a=='Matcha'));if(!gs.length)return;
+ document.querySelectorAll('main section').forEach(s=>s.remove());
+ document.querySelector('nav').replaceChildren(...gs.map((g,i)=>{const a=tao('a',TENN[g]||g);a.href='#nhom'+i;return a}));
+ gs.forEach((g,i)=>{const s=tao('section'),h=tao('h2'),ic=tao('span',HINH[bo(g)]||'🍽️'),u=tao('ul');s.id='nhom'+i;ic.ariaHidden='true';h.append(ic,TENN[g]||g);
+  ds.filter(m=>m.g==g).sort((a,b)=>(b.h||0)-(a.h||0)).forEach(m=>{const li=tao('li','',m.het?'het':''),t=tao('span');t.append(m.n);if(m.h)t.append(' ',tao('em','bán chạy'));li.dataset.a='a-'+khoa(g).slice(0,60);li.dataset.k=khoa(m.n);li.append(t,tao('i'),tao('b',m.p+'k'+(m.dv?'/'+m.dv:'')));u.append(li)});
+  s.append(h,u);$('khong').parentNode.append(s)});
+ gan();loc();for(const k in gio){const m=ds.find(m=>m.n==k);if(!m||m.het)delete gio[k];else gio[k].gia=m.p}ve()}
+function ganAnh(id,d){document.querySelectorAll('main li').forEach(li=>{const u=li.dataset.a==id&&d[li.dataset.k];if(!u||!/^data:image\/jpeg;base64,/.test(u)||li.querySelector('img'))return;const i=tao('img');i.alt='';i.src=u;li.prepend(i)})}
+doc('menu').then(x=>{veMenu(x.m);for(const id in x.a){let c;try{c=JSON.parse(localStorage.getItem('anh:'+id))}catch{}
+ if(c&&c.v==x.a[id])ganAnh(id,c.d);else doc(id).then(d=>{ganAnh(id,d);try{localStorage.setItem('anh:'+id,JSON.stringify({v:x.a[id],d}))}catch{}}).catch(()=>{})}}).catch(()=>{});
 </script>
 </body>
 </html>
