@@ -56,12 +56,30 @@ nav a{color:#33450f;background:#fff;border-color:#fff}
 [hidden]{display:none!important}
 #tim{width:100%;font:inherit;font-size:16px;color:inherit;padding:12px 16px;margin-top:10px;border:2px solid var(--non);border-radius:24px;background:#fff}
 #khong{text-align:center;padding:20px}
+#ok{text-align:center;padding:26px 20px;border:4px solid var(--la)}
+#ok::backdrop{background:#2a3310b0}
+#ok .tich{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;background:#4f8a1c;color:#fff;font:700 56px/92px sans-serif;animation:nay .45s ease-out}
+@keyframes nay{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#ok .tich{animation:none}}
+#ok h2{display:block;border:0;font:700 1.65rem/1.3 sans-serif;margin:0 0 6px}
+#okct{text-align:left;background:var(--nen);border-radius:12px;padding:14px;margin:14px 0;line-height:1.6;overflow-wrap:anywhere}
+#okct b{display:block;font-size:1.15rem}
+#okx{width:100%;padding:14px;background:var(--xanh);color:#fff;font-weight:700;font-size:1.1rem}
+#tb.loi{color:#b3261e;font-weight:700}
+#dc{width:100%;font:inherit;font-weight:700;padding:14px;margin-top:10px;border:2px solid var(--xanh);border-radius:14px;background:#fff;color:var(--xanh)}
+#okd{width:100%;padding:13px;margin-bottom:10px;font-weight:700;font-size:1.05rem;border-width:2px}
+#gui{background:var(--xanh);color:#fff;font-weight:700}
+#thoi{display:block;margin-top:10px;width:100%}
+#kieu{display:flex;gap:8px;margin:12px 0 6px}
+#kieu button{flex:1;padding:12px 4px;font-weight:700;font-size:.95rem;line-height:1.35;border-width:2px;border-radius:12px;background:#fff}
+#kieu button span{display:block;font-size:1.5rem}
+#kieu button[aria-pressed=true]{background:var(--xanh);color:#fff}
 </style>
 </head>
 <body>
 <header><span class="la" style="left:8px;top:10px" aria-hidden="true">🌿</span><span class="la" style="right:10px;top:16px" aria-hidden="true">🍃</span><span class="la" style="left:20px;bottom:30px" aria-hidden="true">🧋</span><span class="la" style="right:20px;bottom:34px" aria-hidden="true">🌾</span><h1>Lúa</h1><p>Trà &amp; Mì</p><p class="sao" aria-hidden="true">✿✿✿</p><p><a href="tel:0988857534">Gọi quán: 0988 857 534</a></p><p>Facebook: Bạc Thị Hằng</p><svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q50 0 100 14T200 14T300 14T400 14V26H0Z"/></svg></header>
 <nav><a href="#matcha">Matcha</a><a href="#tra-sua">Trà sữa</a><a href="#tra-chanh">Trà chanh</a><a href="#trai-cay">Trà trái cây</a><a href="#sua-chua">Sữa chua</a><a href="#do-uong">Đồ uống khác</a><a href="#mi-cay">Mì cay</a><a href="#an-vat">Đồ ăn vặt</a><a href="#topping">Topping</a></nav>
-<main><input id="tim" type="search" placeholder="🔍 Tìm món (vd: tra dao, mi cay)" aria-label="Tìm món"><p id="khong" hidden>Không thấy món này. Bạn thử gõ tên khác nhé.</p>
+<main><button id="dc" hidden></button><input id="tim" type="search" placeholder="🔍 Tìm món (vd: tra dao, mi cay)" aria-label="Tìm món"><p id="khong" hidden>Không thấy món này. Bạn thử gõ tên khác nhé.</p>
 <section id="matcha"><h2><span aria-hidden="true">🍵</span>Matcha</h2><ul><li><span>Matcha latte</span><i></i><b>25k</b></li><li><span>Matcha sữa dừa</span><i></i><b>25k</b></li><li><span>Matcha latte xoài</span><i></i><b>30k</b></li><li><span>Matcha latte kem muối</span><i></i><b>30k</b></li><li><span>Matcha latte dâu</span><i></i><b>30k</b></li></ul></section>
 <section id="tra-sua"><h2><span aria-hidden="true">🧋</span>Trà sữa</h2><ul><li><span>Trà sữa oolong nướng kem cháy <em>bán chạy</em></span><i></i><b>30k</b></li><li><span>Lục trà sữa xoài</span><i></i><b>30k</b></li><li><span>Trà nhài sữa</span><i></i><b>25k</b></li><li><span>Hồng trà sữa</span><i></i><b>20k</b></li><li><span>Sữa tươi đường đen</span><i></i><b>25k</b></li><li><span>Trà sữa trân châu đường đen</span><i></i><b>25k</b></li><li><span>Trà sữa dâu</span><i></i><b>20k</b></li><li><span>Trà sữa bạc hà</span><i></i><b>20k</b></li><li><span>Trà sữa khoai môn</span><i></i><b>20k</b></li><li><span>Trà sữa socola</span><i></i><b>20k</b></li><li><span>Trà sữa matcha</span><i></i><b>20k</b></li><li><span>Trà sữa thái xanh</span><i></i><b>20k</b></li></ul></section>
 <section id="tra-chanh"><h2><span aria-hidden="true">🍋</span>Trà chanh</h2><ul><li><span>Trà chanh</span><i></i><b>10k</b></li><li><span>Trà quất</span><i></i><b>10k</b></li><li><span>Trà chanh nha đam</span><i></i><b>15k</b></li><li><span>Trà quất nha đam</span><i></i><b>15k</b></li><li><span>Quất lắc sữa</span><i></i><b>20k</b></li></ul></section>
@@ -74,13 +92,18 @@ nav a{color:#33450f;background:#fff;border-color:#fff}
 </main>
 <footer>Cảm ơn bạn đã lựa chọn Lúa Trà &amp; Mì!</footer>
 <button id="bar" hidden></button>
-<dialog id="d"><h2>Đơn của bạn</h2><ul id="gio"></ul>
-<select id="loai"><option value="ban">Uống tại quán</option><option value="mangve">Mang về (đến quán lấy)</option><option value="ship">Giao hàng</option></select>
-<input id="noi" placeholder="Số bàn" maxlength="200">
-<input id="sdt" type="tel" placeholder="Số điện thoại (bắt buộc khi mang về, giao)" maxlength="15">
+<dialog id="d"><h2 id="dt">Đơn của bạn</h2><ul id="gio"></ul>
+<div id="kieu" role="group" aria-label="Cách nhận món"><button type="button" data-l="ban" aria-pressed="true"><span aria-hidden="true">🪑</span>Ngồi tại quán</button><button type="button" data-l="mangve" aria-pressed="false"><span aria-hidden="true">🛍️</span>Mang về</button><button type="button" data-l="ship" aria-pressed="false"><span aria-hidden="true">🛵</span>Đi ship</button></div>
+<select id="loai" hidden><option value="ban"></option><option value="mangve"></option><option value="ship"></option></select>
+<input id="fb" placeholder="Tên Facebook của bạn (hoặc tên thường gọi)" maxlength="50" hidden>
+<input id="noi" placeholder="Số bàn" maxlength="140">
+<input id="sdt" type="tel" placeholder="Số điện thoại (không bắt buộc)" maxlength="15">
 <textarea id="ghi" placeholder="Ghi chú: cấp độ cay, ít đường..." maxlength="300"></textarea>
 <p id="tb" role="status"></p>
-<button id="dong">Chọn thêm</button> <button id="gui">Gửi đơn</button></dialog>
+<button id="dong">Chọn thêm</button> <button id="gui">Gửi đơn</button> <button id="thoi" hidden>Thôi, giữ đơn cũ</button></dialog>
+<dialog id="ok" aria-labelledby="okt"><div class="tich" aria-hidden="true">✓</div><h2 id="okt">Đã gửi đơn thành công!</h2><p id="okl"></p>
+<div id="okct"></div><button id="okd">🔄 Đổi món</button><p>Quá 5 phút muốn đổi, bạn gọi <a href="tel:0988857534" style="color:inherit;font-weight:700">0988 857 534</a></p>
+<p style="margin-top:14px"><button id="okx">Đóng</button></p></dialog>
 <script>
 const cfg={apiKey:"AIzaSyB9C54li7G1bP1AFk4CXkC5gu3SsEBs2QU",authDomain:"quan-lua.firebaseapp.com",projectId:"quan-lua",storageBucket:"quan-lua.firebasestorage.app",messagingSenderId:"351534547645",appId:"1:351534547645:web:9ea9e39c1ef8703a536dd4"};
 const BAO='https://script.google.com/macros/s/AKfycbwRKtBdTQMYabIFwjAOLr-aSKyGoXtsWZg3VjBL0588CKU01md-DHYv2M4DUM9wpQ5t/exec';
@@ -96,31 +119,54 @@ $('tim').oninput=loc;
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{$('tim').value='';loc()}));
 function doi(ten,gia,n){const m=gio[ten]||(gio[ten]={ten,gia,sl:0});m.sl=Math.min(50,m.sl+n);if(m.sl<1)delete gio[ten];ve()}
 const tong=()=>Object.values(gio).reduce((s,m)=>s+m.gia*m.sl,0);
+$('okx').onclick=()=>$('ok').close();
+// ---- khách tự đổi món trong 5 phút: gửi đơn mới có dấu "#thay:<mã đơn cũ>", sổ tự bỏ đơn cũ
+const PHUT=6e4;let cu=null,dangDoi=false;
+try{cu=JSON.parse(localStorage.getItem('donvuagui'))}catch{}
+const conDoi=()=>cu&&Date.now()-cu.luc<5*PHUT&&Date.now()>=cu.luc-PHUT;
+function nho(){try{localStorage.setItem('donvuagui',JSON.stringify(cu))}catch{}}
+function nutDoi(){$('dc').hidden=!conDoi()||dangDoi;$('okd').hidden=!conDoi();if(conDoi())$('dc').textContent=`🔄 Đổi món đơn gửi lúc ${cu.gio} (còn ${Math.ceil((5*PHUT-Date.now()+cu.luc)/PHUT)} phút)`}
+function cheDo(b){dangDoi=b;$('dt').textContent=b?'Đổi món':'Đơn của bạn';$('gui').textContent=b?'Gửi đơn đã đổi':'Gửi đơn';$('thoi').hidden=!b;ve();nutDoi()}
+function doiMon(){$('ok').close();if(!conDoi()){nutDoi();return}const o=cu.don;
+ for(const m of o.mon)gio[m.ten]={ten:m.ten,gia:m.gia,sl:Math.min(50,m.sl+(gio[m.ten]?.sl||0))};
+ $('loai').value=o.loai;$('loai').onchange();$('noi').value=cu.dc??o.noi;$('fb').value=cu.fb||'';$('sdt').value=o.sdt;$('ghi').value=o.ghichu;cheDo(true);$('bar').click()}
+$('dc').onclick=$('okd').onclick=doiMon;
+$('thoi').onclick=()=>{for(const k in gio)delete gio[k];$('ghi').value='';cheDo(false);$('d').close()};
+setInterval(nutDoi,5000);
+function bao(don,laDoi){$('okt').textContent=laDoi?'Đã đổi món thành công!':'Đã gửi đơn thành công!';const gio=new Date().toTimeString().slice(0,5);
+ $('okl').textContent={ban:'Quán sẽ làm và mang ra bàn cho bạn. Không cần gửi lại nhé!',mangve:'Quán sẽ chuẩn bị món, bạn đến quán lấy nhé. Không cần gửi lại đơn.',ship:'Quán sẽ gọi lại để xác nhận giao hàng. Không cần gửi lại đơn nhé!'}[don.loai];
+ nutDoi();const dong=(t,the='div')=>{const e=document.createElement(the);e.textContent=t;return e};
+ $('okct').replaceChildren(dong({ban:'Bàn ',mangve:'Mang về: ',ship:'Giao đến: '}[don.loai]+don.noi,'b'),dong('Gửi lúc '+gio),...don.mon.map(m=>dong(`${m.sl} × ${m.ten}: ${m.gia*m.sl}k`)),dong(`Tổng: ${don.tong}k`+(don.loai=='ship'?' (chưa tính tiền ship)':''),'b'));
+ $('d').close();$('ok').showModal();$('ok').scrollTop=0}
 function ve(){const a=Object.values(gio);$('bar').hidden=!a.length;
- $('bar').textContent=`Xem đơn: ${a.reduce((s,m)=>s+m.sl,0)} món, ${tong()}k`;
+ $('bar').textContent=`${dangDoi?'Xem đơn đang đổi':'Xem đơn'}: ${a.reduce((s,m)=>s+m.sl,0)} món, ${tong()}k`;
  $('gio').replaceChildren(...a.map(m=>{const li=document.createElement('li');
   li.innerHTML=`<span></span><i></i><b>${m.gia*m.sl}k</b>`;li.firstChild.textContent=m.sl+' × '+m.ten;
   for(const n of[-1,1]){const b=document.createElement('button');b.textContent=n<0?'−':'+';b.ariaLabel=(n<0?'Bớt ':'Thêm ')+m.ten;b.onclick=()=>doi(m.ten,m.gia,n);li.append(b)}
   const x=document.createElement('button');x.textContent='✕';x.className='xoa';x.ariaLabel='Bỏ món '+m.ten;x.onclick=()=>doi(m.ten,m.gia,-m.sl);li.append(x);return li}));
  if(!a.length)$('gio').textContent='Chưa chọn món nào.'}
-$('bar').onclick=()=>{$('tb').textContent='';$('d').showModal()};
+$('bar').onclick=()=>{$('tb').className='';$('tb').textContent='';$('d').showModal()};
 $('dong').onclick=()=>$('d').close();
-$('loai').onchange=()=>{const l=$('loai').value;$('noi').value='';$('noi').placeholder={ban:'Số bàn',mangve:'Tên của bạn',ship:'Địa chỉ giao'}[l];$('ghi').placeholder=l=='mangve'?'Ghi chú: mấy giờ đến lấy, cấp độ cay...':'Ghi chú: cấp độ cay, ít đường...'};
+document.querySelectorAll('#kieu button').forEach(b=>b.onclick=()=>{if($('loai').value==b.dataset.l)return;$('loai').value=b.dataset.l;$('loai').onchange()});
+$('loai').onchange=()=>{const l=$('loai').value;document.querySelectorAll('#kieu button').forEach(b=>b.ariaPressed=b.dataset.l==l);$('fb').hidden=l!='ship';$('sdt').placeholder=l=='ban'?'Số điện thoại (không bắt buộc)':'Số điện thoại';$('noi').value='';$('noi').placeholder={ban:'Số bàn',mangve:'Tên Facebook của bạn (hoặc tên thường gọi)',ship:'Địa chỉ giao'}[l];$('ghi').placeholder=l=='mangve'?'Ghi chú: mấy giờ đến lấy, cấp độ cay...':'Ghi chú: cấp độ cay, ít đường...'};
 $('gui').onclick=async()=>{
- const loai=$('loai').value,noi=$('noi').value.trim(),sdt=$('sdt').value.trim();
+ const loai=$('loai').value,dc=$('noi').value.trim(),fb=loai=='ship'?$('fb').value.trim():'',noi=dc+(fb?` (FB: ${fb})`:''),sdt=$('sdt').value.trim();
  if(!tong())return $('tb').textContent='Bạn chưa chọn món.';
- if(!noi||(loai!='ban'&&sdt.length<9))return $('tb').textContent={ban:'Bạn điền số bàn nhé.',mangve:'Bạn điền tên và số điện thoại nhé.',ship:'Bạn điền địa chỉ và số điện thoại nhé.'}[loai];
- $('gui').disabled=true;$('tb').textContent='Đang gửi...';
+ if(!dc||(loai=='ship'&&!fb)||(loai!='ban'&&sdt.length<9))return $('tb').textContent={ban:'Bạn điền số bàn nhé.',mangve:'Bạn điền tên và số điện thoại nhé.',ship:'Bạn điền tên Facebook, địa chỉ và số điện thoại nhé.'}[loai];
+ if(dangDoi&&Date.now()-cu.luc>8*PHUT){$('tb').className='loi';return $('tb').textContent='Quá thời gian tự đổi món. Đơn cũ vẫn giữ, bạn gọi quán 0988 857 534 nhé.'}
+ $('gui').disabled=true;$('tb').className='';$('tb').textContent='Đang gửi...';
  try{const u='https://www.gstatic.com/firebasejs/13.2.0/firebase-';
   const A=await import(u+'app.js'),F=await import(u+'firestore.js');
   db=db||F.getFirestore(A.initializeApp(cfg));
   const don={loai,noi,sdt,ghichu:$('ghi').value.trim(),mon:Object.values(gio),tong:tong()};
-  const gui=F.addDoc(F.collection(db,'don'),{...don,trangthai:'moi',luc:F.serverTimestamp()});
-  await Promise.race([gui,new Promise((_,x)=>setTimeout(x,15000))]);
-  fetch(BAO,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(loai=='mangve'?{...don,noi:'MANG VỀ, '+noi}:don)}).catch(()=>{});
-  for(const k in gio)delete gio[k];ve();$('tb').textContent='Đã gửi đơn. Quán sẽ làm ngay!';
- }catch(e){$('tb').textContent='Chưa gửi được. Bạn gọi quán 0988 857 534 nhé.'}
+  const thay=dangDoi?cu:null;
+  const gui=F.addDoc(F.collection(db,'don'),{...don,ghichu:(don.ghichu+(thay?' #thay:'+thay.id:'')).trim(),trangthai:'moi',luc:F.serverTimestamp()});
+  const ref=await Promise.race([gui,new Promise((_,x)=>setTimeout(x,15000))]);
+  fetch(BAO,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({...don,noi:(loai=='mangve'?'MANG VỀ, ':'')+noi+(thay?` (KHÁCH ĐỔI MÓN, bỏ đơn cũ lúc ${thay.gio})`:'')})}).catch(()=>{});
+  for(const k in gio)delete gio[k];cu={id:ref.id,don,dc,fb,luc:thay?thay.luc:Date.now(),gio:new Date().toTimeString().slice(0,5)};nho();$('ghi').value='';$('tb').textContent='';cheDo(false);bao(don,!!thay);
+ }catch(e){$('tb').className='loi';$('tb').textContent='Chưa gửi được. Bạn gọi quán 0988 857 534 nhé.'}
  $('gui').disabled=false};
+nutDoi();
 </script>
 </body>
 </html>
